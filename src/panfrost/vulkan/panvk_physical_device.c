@@ -203,6 +203,14 @@ init_shader_caches(struct panvk_physical_device *device,
    memcpy(device->cache_uuid, blake3, VK_UUID_SIZE);
 
 #ifdef ENABLE_SHADER_CACHE
+   if (PANVK_DEBUG(NO_DISK_CACHE)) {
+#if DETECT_OS_ANDROID
+      disk_cache_set_default_dir(NULL);
+#endif
+      device->vk.disk_cache = NULL;
+      return;
+   }
+
    const uint64_t gpu_id = device->kmod.dev->props.gpu_id;
 
    char renderer[25];

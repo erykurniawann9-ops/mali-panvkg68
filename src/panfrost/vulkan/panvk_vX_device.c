@@ -814,6 +814,8 @@ panvk_per_arch(create_device)(struct panvk_physical_device *physical_device,
 
    struct vk_pipeline_cache_create_info cache_info = {
       .weak_ref = true,
+      .skip_disk_cache = device->vk.disable_internal_cache ||
+                         PANVK_DEBUG(NO_DISK_CACHE),
    };
    device->vk.mem_cache = vk_pipeline_cache_create(&device->vk, &cache_info, NULL);
    if (device->vk.mem_cache == NULL) {
